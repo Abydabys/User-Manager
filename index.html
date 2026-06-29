@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Управление пользователями</h1>
+
+    <form id="userForm">
+        <div class="field">
+            <input type="text" id="userName" placeholder="Имя">
+            <span class="error-msg" id="nameError"></span>
+        </div>
+        <div class="field">
+            <input type="text" id="userEmail" placeholder="Email">
+            <span class="error-msg" id="emailError"></span>
+        </div>
+        <div class="field">
+            <input type="text" id="userPhone" placeholder="Телефон (10-12 цифр)">
+            <span class="error-msg" id="phoneError"></span>
+        </div>
+        <div class="field">
+            <select id="userRole">
+                <option value="user">Пользователь</option>
+                <option value="editor">Редактор</option>
+                <option value="admin">Админ</option>
+            </select>
+        </div>
+        <button type="submit" id="submitBtn" disabled>Добавить пользователя</button>
+    </form>
+
+    <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="Поиск по имени или email...">
+        <span id="usersCount">0 пользователей</span>
+    </div>
+
+    <table id="usersTable">
+        <thead>
+            <tr>
+                <th id="sortName" class="sortable">Имя <span class="sort-icon">↕</span></th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Роль</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+    </table>
+    <p id="emptyMsg" class="hidden">Ничего не найдено</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
